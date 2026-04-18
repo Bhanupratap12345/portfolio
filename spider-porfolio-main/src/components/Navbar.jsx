@@ -6,15 +6,8 @@ const NAV_LINKS = [
   { name: 'About', href: '#about' },
   { name: 'Projects', href: '#projects' },
   { name: 'Contact', href: '#contact' },
-  { name: 'Resume', href: '/resume.pdf' } // ✅ FIX
+  
 ];
-  <a 
-  href="/resume.pdf" 
-  target="_blank" 
-  className="hover:text-red-400 transition"
->
-  Resume
-</a>
 ;
 
 export default function Navbar() {
