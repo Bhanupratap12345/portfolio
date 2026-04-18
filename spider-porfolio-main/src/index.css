@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: #000;
+  color: white;
+}
+
+/* Spider Web Lines */
+.web-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* vertical lines */
+.web-lines span {
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, red, transparent);
+  opacity: 0.4;
+  animation: webMove 6s linear infinite;
+}
+
+.web-lines span:nth-child(1) { left: 20%; animation-delay: 0s; }
+.web-lines span:nth-child(2) { left: 40%; animation-delay: 1s; }
+.web-lines span:nth-child(3) { left: 60%; animation-delay: 2s; }
+.web-lines span:nth-child(4) { left: 80%; animation-delay: 3s; }
+
+/* diagonal lines (extra cinematic) */
+.web-lines::before,
+.web-lines::after {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, red, transparent);
+  opacity: 0.2;
+  animation: webHorizontal 8s linear infinite;
+}
+
+.web-lines::before {
+  top: 30%;
+  transform: rotate(25deg);
+}
+
+.web-lines::after {
+  top: 70%;
+  transform: rotate(-25deg);
+}
+
+@keyframes webMove {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes webHorizontal {
+  0% { transform: translateX(-100%) rotate(25deg); }
+  100% { transform: translateX(100%) rotate(25deg); }
+}
